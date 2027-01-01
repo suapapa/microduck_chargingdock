@@ -1,4 +1,4 @@
-# MicroDock v3 — M3 나사/인서트 개조 및 평면 후면 커버 변형 (Remix)
+# MicroDock v3 — REMIX : M3 나사/인서트, 출력 편의성 개조
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](LICENSE)
 
