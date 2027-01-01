@@ -18,12 +18,12 @@ difference() {
     }
 
     // 1. Joint 1 (Base <-> Front Body): 3x 9.0mm thick heat-set boss ribs on bottom tenon
-    //    Spans X_fb = 3.0..19.0, Z_fb = 0.0..9.0 (center Z_fb = 4.5), width 10.0mm in Y
-    //    Smooth 45-deg transition ramp above X_fb = 19.0 into the Z=3.0 back plate!
+    //    Spans X_fb = BASE_TENON_MIN_X..19.0 (9.0..19.0 = 10.0mm), Z_fb = 0.0..9.0, width 10.0mm in Y
+    //    Leaves 3.0mm solid wall all around each Ø4.0 M3 heat-set insert centered at X_fb = 14.0!
     for (dy = BASE_BOSS_Y_REL) {
       yc = 128.0 + dy;
-      translate([3.0, yc - 5.0, 0.0])
-        cube([16.0, 10.0, 9.0]);
+      translate([BASE_TENON_MIN_X, yc - 5.0, 0.0])
+        cube([19.0 - BASE_TENON_MIN_X, 10.0, 9.0]);
       // Stops cleanly at X_fb = 19.0 to preserve full 0.5mm clearance below dome_flat rim (X_fb = 19.5)
     }
 
@@ -43,19 +43,30 @@ difference() {
     //    Original +Y wall stays UNTOUCHED at Y=157.7 so right hanging blade keeps full clearance at max UP+LEFT!
     translate([134.5, 145.4, 3.0])
       cube([11.0, 3.4, 12.5]);
+
+    // 4. Fill deep 60.3 x 60.3 x 1.6 mm printed-tag pocket (X=174.85..235.15, Y=97.85..158.15, Z=0..1.601)
+    //    flush with the Z=0 front face so sticker tag attaches flat and front_body prints support-free!
+    translate([174.75, 97.75, 0.0])
+      cube([60.50, 60.50, 1.80]);
   }
 
   // --- Cutouts ---
 
   // 1. Joint 1: 3x vertical M3 heat-set insert holes entering back of tenon bosses (Z_fb = 9.0 -> -Z)
   //    6.5 mm Ø4.0 insert hole (Z_fb = 2.5..9.0 -> leaves 2.5 mm solid front skin!).
-  //    Prints 100% vertically with zero overhangs and aligns with Base rear guide-wall screws at Z_base=11.0!
+  //    Prints 100% vertically with zero overhangs and aligns with Base rear guide-wall screws at Z_base=14.0!
   for (dy = BASE_BOSS_Y_REL) {
     yc = 128.0 + dy;
     translate([BASE_SCREW_Z, yc, 9.0])
       rotate([180, 0, 0])
         m3_insert_hole(insert_depth=6.5, extra_clear_depth=0.0);
   }
+
+  // 1b. Trim bottom 6.0 mm of left tenon (X_fb < BASE_TENON_MIN_X = 9.0)
+  //     Reduces total length from 250.0 mm to 244.0 mm so Prusa MK3S (250x210 mm bed) slices cleanly
+  //     with skirt & build-plate supports, while leaving the entire egg shell & Flat Dome interface (X >= 19.5) intact!
+  translate([-1.0, 0.0, -1.0])
+    cube([BASE_TENON_MIN_X + 1.0, 260.0, 25.0]);
 
   // 2. Joint 2: 5x M3 heat-set insert holes entering from top of dome bosses (Z_fb = 19.5 -> -Z)
   //    6.5 mm Ø4.0 insert zone + 1.5 mm Ø3.4 screw-tip clearance (supports M3x12 & M3x14!)
@@ -74,4 +85,14 @@ difference() {
   translate([STAGE_ANCHOR_FB_X, 154.9, STAGE_ANCHOR_FB_Z])
     rotate([-90, 0, 0])
       cylinder(d = 3.8, h = 2.9);
+
+  // 4. Shallow 60.4 x 60.4 mm AprilTag sticker guide groove on front face (Z = 0..0.25 mm, width 1.0 mm)
+  //    Centered at original tag position (X=205.0, Y=128.0); leaves a crisp 1-layer (0.20 mm) alignment border
+  //    matching microdock_v3s_tag.pdf (60x60 mm) with ZERO bridging warnings and ZERO supports needed!
+  translate([205.0, 128.0, -0.01])
+    linear_extrude(height = 0.26)
+      difference() {
+        square([60.4, 60.4], center=true);
+        square([58.4, 58.4], center=true);
+      }
 }

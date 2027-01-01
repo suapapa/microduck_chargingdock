@@ -17,10 +17,13 @@ M3_INS_LEAD_H = 0.6;   // Lead-in chamfer depth
 M3_BOSS_OD    = 9.0;   // Boss outer diameter (>= 2.5 mm radial wall around Ø4.0 hole)
 
 // --- Joint 1: Base <-> Front Body (3x Regular M3x10~12 horizontal through rear guide wall) ---
-// Coordinates in Front Body frame: X_fb = 11.0, Y_fb = [-28, 0, +28] + 128.0 = [100, 128, 156]
+// Coordinates in Front Body frame: X_fb = 14.0, Y_fb = [-28, 0, +28] + 128.0 = [100, 128, 156]
 // Mapping to Base frame: X_base = 60.50 - Z_fb, Y_base = Y_fb + 2.00, Z_base = X_fb
+// Tenon bottom trimmed 6.0 mm (X_fb = 3.0 -> 9.0) so Front Body is 244.0 mm long and fits Prusa MK3S 250 mm bed
+// with skirt & build-plate supports, while keeping 10.0 mm tenon depth (3.0 mm wall all around M3 inserts).
 BASE_BOSS_Y_REL  = [-28.0, 0.0, 28.0];
-BASE_SCREW_Z     = 11.0;  // Center of Base guide wall (Z_base=3..19); 8.5mm below Flat Dome (Z=19.5)
+BASE_TENON_MIN_X = 9.0;   // Shortened tenon bottom (X_fb = 9.0..19.0 = 10.0 mm) & raised Base slot floor (Z_base = 9.0)
+BASE_SCREW_Z     = 14.0;  // Center of 9.0..19.0 tenon (3.3 mm wall above hole; 2.5 mm head clearance below Flat Dome Z=19.5)
 BASE_REAR_WALL_X = 45.70; // 5.50mm solid rear wall (45.70..51.20) -> fits both regular M3x10 & M3x12!
 
 // --- Joint 2: Front Body <-> Flat Dome (5x M3x12 CSK) ---

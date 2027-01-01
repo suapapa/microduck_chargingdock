@@ -47,14 +47,14 @@
 
 | 부품 | STL 파일 | 크기 (W×D×H mm) | 출력 설정 참고 | 주요 수정 사항 |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 Base | [stl/microdock_v3s_base_m3.stl](stl/microdock_v3s_base_m3.stl) | 195.0 × 200.0 × 19.0 | 서포트 OFF | 슬롯 양끝 유격 확보, 가이드 뒷벽 보강(`5.5 mm`) + 수평 일반 M3 홀 3개(`Z=11 mm`), 바닥 20×1 mm 양면테이프 홈 2줄(`21 × 160 × 0.6 mm`) |
-| 2 Front plate | [stl/microdock_v3s_front_body_m3.stl](stl/microdock_v3s_front_body_m3.stl) | 250.0 × 180.6 × 20.5 | 서포트 ON (베드 위만, `normal`) | 하단 테논 보스 수직 인서트 홀 3개(`Z=9→2.5 mm`), 내부 돔 결합 보스(Ø9.0 mm, 인서트 5개), 기존 접착 블록 5개 제거, `C04` 브래킷 `-Y` 벽면 일반 M3 평면 홀(1개) |
+| 1 Base | [stl/microdock_v3s_base_m3.stl](stl/microdock_v3s_base_m3.stl) | 195.0 × 200.0 × 19.0 | 서포트 OFF | 슬롯 바닥 `Z=9 mm` 상향(단축 테논 맞춤) 및 양끝 유격 확보, 가이드 뒷벽 보강(`5.5 mm`) + 수평 일반 M3 홀 3개(`Z=14 mm`), 바닥 20×1 mm 양면테이프 홈 2줄(`21 × 160 × 0.6 mm`) |
+| 2 Front plate | [stl/microdock_v3s_front_body_m3.stl](stl/microdock_v3s_front_body_m3.stl) | 244.0 × 180.6 × 20.5 | 서포트 OFF (그대로 눕힘 출력) | 하단 테논 6 mm 단축(`X=9→19 mm`, Prusa MK3S 250 mm 베드 스커트 대응) + 수직 인서트 홀 3개(`X=14 mm`, `Z=9→2.5 mm`), 전면 깊은 태그 포켓 메우고 스티커용 60.4×60.4 mm 얕은 안내 홈(`1.0 × 0.25 mm`) 적용(무서포트 출력), 내부 돔 결합 보스(Ø9.0 mm, 인서트 5개), 기존 접착 블록 5개 제거, `C04` 브래킷 `-Y` 벽면 일반 M3 평면 홀(1개) |
 | 3 Flat dome (후면 커버) | [stl/microdock_v3s_dome_flat_m3.stl](stl/microdock_v3s_dome_flat_m3.stl) | 233.5 × 180.6 × 24.0 | 서포트 OFF (그대로 눕힘 출력) | 45° 챔퍼→곡면 필렛, 가로 Z 90° 회전, 전선 노치 전면 막음, 내부 공간 21.0 mm 확보(Stage 간섭 방지), 매립 접시머리 스탠드오프 5개, 정중앙 60×60 태그 홈 |
 | 4 Spring stage | [stl/microdock_v3s_stage_m3.stl](stl/microdock_v3s_stage_m3.stl) | 91.0 × 92.5 × 17.5 | 서포트 OFF, Wall generator: Arachne | 고정 블록 M3 인서트 홀(1개), 후드 소켓 전면벽 0.45 mm 보강 + 일반 M3 평면 홀(1개) |
 | 5 Hood | [stl/microdock_v3s_hood_m3.stl](stl/microdock_v3s_hood_m3.stl) | 118.9 × 110.2 × 49.2 | 서포트 ON (베드 위만, `normal`; 텅 인서트 홀 안쪽 서포트 블로커 권장) | 후면 결합 텅 M3 인서트 홀(1개, 하단 진입 + 관통 여유 홀) |
 
 ### 결합부 구성 요약
-1. **Base ↔ Front Body (일반 3× M3×10~12)**: `Base`를 바닥에 양면테이프로 붙인 상태 그대로, 가이드 뒷벽(`Z=11 mm`)에서 일반 M3 나사 3개로 `Front Body` 하단 테논 인서트에 수평 체결
+1. **Base ↔ Front Body (일반 3× M3×10~12)**: `Base`를 바닥에 양면테이프로 붙인 상태 그대로, 가이드 뒷벽(`Z=14 mm`)에서 일반 M3 나사 3개로 `Front Body` 하단 테논(`10 mm`) 인서트에 수평 체결
 2. **Front Body ↔ Spring Stage (일반 1× M3×10~12)**: `Front Body` 내부 `C04` 브래킷 `-Y` 벽면(38.4 mm 개방 공간 쪽)에서 일반 M3 나사로 `Stage` 고정 블록 인서트에 체결 (기존 Ø3 mm 정렬 핀 2개 및 `+Y` 측 탄성 블레이드 유격 유지)
 3. **Spring Stage ↔ Hood (일반 1× M3×10~12)**: `Stage` 소켓 전면벽에서 일반 M3 나사로 `Hood` 후면 텅 인서트에 체결
 4. **Front Body ↔ Flat Dome (접시머리 5× M3×12)**: `Flat Dome` 후면(`Z=0`)에서 접시머리 나사 5개가 완전히 매립되어 `Front Body` 내부 보스 5개에 체결
